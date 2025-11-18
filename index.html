@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+<button id="play">Play</button>
+
+<script type="module">
+import * as Tone from "https://cdn.jsdelivr.net/npm/tone@next/+esm";
+
+const synth = new Tone.PluckSynth().toDestination();
+
+document.getElementById("play").onclick = async () => {
+  await Tone.start();
+  console.log("started");
+  synth.triggerAttack("C4");
+};
+</script>
+</body>
+</html>
